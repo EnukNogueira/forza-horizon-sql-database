@@ -2,15 +2,19 @@
 -- DESCRIÇÃO: Estrutura de dados simulando 20 marcas e 400 modelos de veículos.
 -- AUTOR: Enuk dos Santos Alves Nogueira
 
+-- O catálogo é de demonstração: o script recria as duas tabelas.
+PRAGMA foreign_keys = ON;
+BEGIN TRANSACTION;
+
 DROP TABLE IF EXISTS carros;
 DROP TABLE IF EXISTS marcas;
 
 -- 2. TABELA PAI marcas
 
 CREATE TABLE marcas (
-    id_marca INT PRIMARY KEY, 
-    nome_marca VARCHAR(100), 
-    pais_origem VARCHAR(50)
+    id_marca INTEGER PRIMARY KEY,
+    nome_marca VARCHAR(100) NOT NULL,
+    pais_origem VARCHAR(50) NOT NULL
 );
 
 -- 3. TODOS OS DADOS DA TABELA marcas
@@ -42,8 +46,8 @@ VALUES
 
 CREATE TABLE carros (
     id_carros INTEGER PRIMARY KEY AUTOINCREMENT,
-    nome_carro TEXT,
-    id_marca INT,
+    nome_carro TEXT NOT NULL,
+    id_marca INTEGER NOT NULL,
     FOREIGN KEY(id_marca) REFERENCES marcas(id_marca)
 );
 
@@ -171,6 +175,10 @@ VALUES
 ('Model 3 Highland', 20), ('Model Y Juniper', 20), ('Cybercab', 20), ('Robovan', 20), ('Model 2', 20),
 ('Model S P100D', 20), ('Model X P100D', 20), ('Model 3 Performance', 20), ('Model Y Performance', 20), ('Next-Gen Platform Car', 20);
 
+CREATE INDEX idx_carros_marca ON carros(id_marca);
+
+COMMIT;
+
 -- 6. CONSULTAS ANALÍTICAS PARA PORTFÓLIO
 
 -- Relatório completo cruzando as tabelas
@@ -180,3 +188,4 @@ SELECT
     marcas.pais_origem
 FROM carros
 INNER JOIN marcas ON carros.id_marca = marcas.id_marca
+ORDER BY marcas.nome_marca, carros.nome_carro;
